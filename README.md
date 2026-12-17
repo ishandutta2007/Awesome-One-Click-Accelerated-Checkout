@@ -1,179 +1,124 @@
 # Awesome-One-Click-Accelerated-Checkout
 
-## Top One-Click Accelerated Checkout Ecosystem
-
-
-
-**Curated List of SaaS Products & Open-Source GitHub Projects**  
-
-*Focused on Wallet Networks, Express Checkout & Self-Hosted Accelerated Checkout*  
-
-**Last updated: March 2026**
-
-
-
-This repository tracks notable **SaaS platforms** and **open-source projects** for **One-Click Accelerated Checkout**. These tools let returning shoppers complete purchases without re-entering payment and shipping details—recognizing them through a wallet network, stored credentials, or device biometrics—turning checkout from a multi-step form into a single confirmation.
-
-
-
-**Examples** include Stripe Link, Shop Pay, Bolt, Apple Pay, Google Pay, PayPal One Touch, Amazon Pay, Klarna Express Checkout, Checkout.com Flow Remember Me, and their open-source equivalents (the category leaders and notable projects).
-
-
-
-**Open-source emphasis**: This category has a **genuine open-source presence at the platform-integration layer**, though the tools solve different problems. **Spree Commerce 5** ships **native Quick Checkout with Apple Pay, Google Pay, and Link** through its official Stripe integration—no paid plugins required . **Medusa** supports express checkout through payment provider plugins like `@gorgo/medusa-payment-stripe`, which adds Apple Pay, Google Pay, and Link buttons . **Kirki eCommerce** includes PayPal, Stripe, and offline gateways free in its open-source WordPress plugin . The gap versus SaaS is **the wallet network itself**—Stripe Link's 300M+ consumers , Bolt's 100M+ shopper network , and Shop Pay's cross-merchant recognition are proprietary identity graphs that no open-source project replicates.
-
-
-
-Contributions welcome! Open a PR to add/update entries. Keep descriptions factual and link to official sites.
-
-
-
-## Table of Contents
-
-- [SaaS/Hosted Platforms](#saas-hosted-platforms)
-
-- [Open-Source GitHub Projects](#open-source-github-projects)
-
-- [How to Contribute](#how-to-contribute)
-
-- [Disclaimer](#disclaimer)
-
-
-
-## SaaS/Hosted Platforms
-
-
-
-- **[Stripe Link](https://stripe.com/payments/link)**  
-
-  **Accelerated checkout network with 300M+ consumers**—automatically fills saved payment and shipping details when a customer enters their email . **Performance**: businesses with large repeat-customer bases saw an **average 14% conversion lift** on returning users; checkout is **up to 3x faster** than without Link . **OpenAI case study**: ChatGPT Plus users pay **40% faster** with Link . **Integration**: included in Stripe Checkout and Payment Links with no code; available in Payment Element, Express Checkout Element, and Card Element for custom UIs . **No additional fees**—Link is included in Stripe's payment products . **Best for**: Stripe merchants wanting accelerated checkout without a separate wallet integration.
-
-
-
-- **[Shop Pay](https://shopify.com/shop-pay)**  
-
-  Shopify's **native accelerated checkout**—securely stores buyer payment and shipping information for faster purchases . **UCP Payment Handler Specification** (2026): `dev.shopify.shop_pay` enables merchants to offer Shop Pay through UCP-compatible platforms . **Two token paths**: **One-time Payment Request** (single-use token per checkout) and **Identity-Linked Payment Tokens** (durable link to buyer's Shop identity, reusable across checkouts) . **Critical requirement**: Shop Pay on other platforms requires the business to be **eligible for Shopify Payments**, which processes the payments . **Best for**: Shopify merchants and platforms wanting cross-merchant wallet recognition with delegated payment tokens.
-
-
-
-- **[Bolt](https://bolt.com/)**  
-
-  **Payment-agnostic one-click checkout**—recognizes returning shoppers and completes purchase in one click, while payment runs on **whichever processor the merchant already uses** . **Shopper network**: **100M+ shoppers** (80M+ U.S. users); account holders convert **50% better** than guest shoppers . **How it works**: recognition by email plus one-time code; store keeps shopper's name, email, and other information as its own customer . **Processor support**: Bolt Payments or existing processor (Stripe supported; PayPal as alternative payment method) . **Platforms**: Shopify (hosted checkout), Salesforce Commerce Cloud, Adobe Commerce, BigCommerce, WooCommerce, custom stacks . **Best for**: merchants with negotiated processing rates who want one-click checkout without switching processors.
-
-
-
-- **[Apple Pay](https://www.apple.com/apple-pay/)**  
-
-  **Device-led one-click checkout**—customers select Apple Pay, choose an eligible card from Apple Wallet, and authenticate with **Face ID, Touch ID, or device passcode** . **Tokenization**: unique device-specific payment credential replaces actual card number; payment data cryptographically protected . **Cross-merchant**: eligible card provisioned in wallet works across supported merchants without saving card details separately on every website . **Pine Labs (India)**: extended Apple Pay to **domestic card transactions** on September 30, 2026—previously only international cards . **Best for**: merchants wanting biometric-authenticated checkout on Apple devices.
-
-
-
-- **[Google Pay](https://developers.google.com/pay/api)**  
-
-  **Minimal-click checkout**—set Google Pay as default payment method when `isReadytoPay` returns true; payment and shipping information automatically default to the customer's saved method . **Single-click**: set `CheckoutOption` to `COMPLETE_IMMEDIATE_PURCHASE` so users see a Pay button instead of Continue . **Recommended placements**: product page, checkout page, top of payment options list, above manual entry fields . **Shipping collection**: customers confirm shipping address within Google Pay screen—no manual entry . **Best for**: Android/Chrome shoppers wanting saved payment and address auto-fill.
-
-
-
-- **[PayPal One Touch](https://www.paypal.com/)**  
-
-  **Stay logged into PayPal for up to 6 months**—after logging in once, customers check out on return visits without re-entering password or payment details . **Express Checkout**: opens PayPal modal on desktop; full-page mode on tablets/smartphones . **Supported in Recurly**: Express Checkout and One Touch available for all customers using latest Recurly.js . **Best for**: PayPal-heavy customer bases wanting persistent login across merchants.
-
-
-
-- **[Amazon Pay Checkout v2](https://pay.amazon.com/)**  
-
-  **Consolidated address, payment, and consent confirmation screen**—address and payment information securely populated from Amazon account . **Decline recovery**: choose alternative payment instrument within wallet, update existing card, or add new card without leaving checkout . **Strong Customer Authentication**: bank verification and additional authentication when required . **Browser compatibility**: full compatibility with enhanced privacy-focused features . **Best for**: merchants with Amazon-heavy customer bases wanting wallet-based checkout.
-
-
-
-- **[Klarna Express Checkout](https://docs.klarna.com/)**  
-
-  **One-step or two-step flow** for WooCommerce . **One-step** (recommended): customer skips WooCommerce checkout entirely—uses Cart block and Mini Cart block; Klarna calls your store via webhook to confirm payment . **Two-step**: Klarna authorizes cart amount, returns shipping details, sends customer to WooCommerce checkout—requires classic shortcode checkout, not Checkout block . **Best for**: WooCommerce merchants wanting BNPL express checkout from product or cart pages.
-
-
-
-- **[Checkout.com Flow Remember Me](https://www.checkout.com/)**  
-
-  **One-click solution for global digital payments**—shoppers save card details once and have them immediately available across Checkout.com's global network of merchants . **Results**: **up to 70% reduction in checkout time**, **7% uplift in acceptance rates**, **22% fewer authentication challenges**, **30% less timeouts** . **Availability**: **194 countries** . **Flow integration**: customisable, ready-to-deploy payment components through single integration; 35+ payment methods enabled through configuration . **Best for**: merchants on Checkout.com wanting cross-merchant saved card recognition.
-
-
-
-## Open-Source GitHub Projects
-
-
-
-- **[Spree Commerce 5](https://github.com/spree/spree)**  
-
-  **Fully open-source eCommerce platform** (MIT for storefront) with **native Quick Checkout**—**Apple Pay, Google Pay, and Link** out of the box through official Stripe Elements SDK integration . **One-page checkout**: guest and authenticated users, multi-shipment, coupon codes, gift cards, store credit . **Payments**: Stripe, PayPal, and Adyen via Payment Sessions—card data never touches your server . **Developer customization**: modular architecture—extend or override any checkout step without hacking core files or depending on third-party plugins . **Best for**: developers wanting an open-source eCommerce platform with native wallet express checkout and full checkout flow control.
-
-
-
-- **[Medusa + @gorgo/medusa-payment-stripe](https://github.com/medusajs/medusa)**  
-
-  **Open-source headless commerce platform** with **Express Checkout via Stripe plugin**—Apple Pay, Google Pay, and Link buttons for the storefront . **How it works**: buyer pays without filling checkout form; address comes from their wallet; shipping cost updates for it . **Features**: one-step & two-step payments (autocapture or authorization/hold), refunds/cancellations, webhook notifications with signature verification, detailed logging, full test coverage . **Requirements**: Medusa v2.17.2+, Node.js v22.23.4+ . **Best for**: headless commerce developers wanting wallet express checkout through a maintained Stripe plugin.
-
-
-
-- **[Kirki eCommerce](https://wordpress.org/plugins/kirki-ecommerce/)**  
-
-  **Free, open-source WordPress eCommerce plugin** with **no transaction fees**—all payment gateways included free . **Express checkout**: PayPal and offline methods ready out of the box; Stripe, Mollie, Square, Razorpay, Klarna, Paddle, and more install from built-in gateway catalog as free companion plugins . **Checkout**: guest checkout, custom fields, validation rules, totals/discounts/tax/shipping recalculated automatically . **Best for**: WordPress store owners wanting free eCommerce with express payment options and no per-transaction plugin fees.
-
-
-
-### Additional Strong Open-Source Options
-
-
-
-- **Vercel Next.js Commerce** — **Archived/deprecated** by Vercel; 14k+ stars, 5.4k+ forks. Reference implementation for App Router commerce patterns with Shopify, BigCommerce, Saleor, Medusa adapters . **Best for**: reading as a pattern reference—not for new builds; Vercel Shop (Shopify storefront on Next.js) is the successor .
-
-- **Vercel Shop** — Shopify storefront on Next.js (MIT)—successor to Vercel Next.js Commerce . **Best for**: Shopify-backed Next.js storefronts wanting a maintained starting point.
-
-
-
-**Frameworks for building custom systems**: For an **open-source eCommerce platform with native wallet express checkout**, **Spree Commerce 5** ships Apple Pay, Google Pay, and Link through official Stripe integration with full checkout flow control . For **headless commerce with wallet buttons via a maintained plugin**, **Medusa + @gorgo/medusa-payment-stripe** provides Express Checkout with Apple Pay, Google Pay, and Link . For **WordPress stores wanting free gateways**, **Kirki eCommerce** includes PayPal, Stripe, and offline methods without transaction fees . **No open-source project provides a cross-merchant wallet network**—Stripe Link's 300M+ consumers, Bolt's 100M+ shoppers, and Shop Pay's cross-site recognition are proprietary identity graphs. Open-source gives you the **integration layer** to accept these wallets, not the network itself.
-
-
-
-## How to Contribute
-
-
-
-1. Fork the repo.
-
-2. Add/edit entries in `README.md` (follow existing format).
-
-3. Include: name, link, 1–2 sentence description, and whether it's SaaS or open-source.
-
-4. Submit PR with a short explanation.
-
-
-
-Star the repo if you find it useful!
-
-
-
-## Disclaimer
-
-
-
-- This is a **community-curated** list — not exhaustive and not an endorsement.
-
-- **Wallet networks vs. checkout platforms are distinct**: Stripe Link, Shop Pay, Bolt, and Checkout.com Flow Remember Me are **proprietary wallet networks**—they recognize shoppers across merchants and store credentials . Spree, Medusa, and Kirki are **open-source checkout platforms**—they integrate with these wallets but do not provide cross-merchant recognition . You cannot self-host a wallet network.
-
-- **Processor lock-in varies significantly**: **Shop Pay** requires Shopify Payments eligibility—payment volume moves to Shopify's rails . **Stripe Link** processes through Stripe. **Bolt** is **payment-agnostic**—it recognizes shoppers and hands payment to your existing processor, preserving negotiated rates and routing . Evaluate processor flexibility against wallet network reach.
-
-- **Express checkout is not always one-click**: Klarna's **two-step flow** returns shipping details and sends the customer to WooCommerce checkout—it is not a single-click purchase . **One-step** skips checkout entirely but requires webhook configuration and Cart/Mini Cart blocks .
-
-- **Apple Pay and Google Pay require HTTPS for local testing**: Stripe verifies the payment method domain from the internet—testing Apple Pay/Google Pay locally needs a public HTTPS URL (Cloudflare Tunnel or similar) .
-
-- **Vercel Next.js Commerce is archived**: Do not start new builds from it—Vercel Shop is the maintained successor . Read the archived repo for App Router commerce patterns, then start from a maintained template .
-
-
+![Awesome One-Click Accelerated Checkout Banner](assets/banner.svg)
+
+<p align="center">
+  <a href="https://github.com/ishandutta2007/Awesome-Awesome-Awesome"><img src="https://img.shields.io/badge/Awesome-%E2%9C%94-blueviolet?style=flat-square&logo=github" alt="Awesome"/></a>
+  <a href="https://discord.gg/jc4xtF58Ve"><img src="https://img.shields.io/badge/Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Discord" /></a>
+  <img src="https://img.shields.io/github/stars/ishandutta2007/Awesome-One-Click-Accelerated-Checkout?style=flat-square&color=yellow&logo=github" alt="Stars" />
+  <img src="https://img.shields.io/github/forks/ishandutta2007/Awesome-One-Click-Accelerated-Checkout?style=flat-square&color=orange&logo=github" alt="Forks" />
+  <img src="https://img.shields.io/github/issues/ishandutta2007/Awesome-One-Click-Accelerated-Checkout?style=flat-square&color=red&logo=github" alt="Issues" />
+  <img src="https://img.shields.io/github/license/ishandutta2007/Awesome-One-Click-Accelerated-Checkout?style=flat-square&color=blue&logo=github" alt="License" />
+  <img src="https://img.shields.io/badge/PRs-Welcome-brightgreen?style=flat-square&logo=github" alt="PRs Welcome" />
+  <img src="https://img.shields.io/github/last-commit/ishandutta2007/Awesome-One-Click-Accelerated-Checkout?style=flat-square&color=purple&logo=github" alt="Last Commit" />
+  <a href="https://github.com/ishandutta2007"><img alt="GitHub followers" src="https://img.shields.io/github/followers/ishandutta2007?label=Follow&style=flat-square&logo=github" /></a>
+</p>
 
 ---
 
+## 📊 Sector Overview & Market Dynamics
 
+The **accelerated checkout / one-click checkout market** is estimated at **$15–25 billion** globally (2024), driven by rising e-commerce volumes (~$6T+ GMV), mobile-first shopping, and conversion-rate optimization demands. The sector is **moderately concentrated** at the wallet-network layer (Stripe Link, Shop Pay, Bolt, PayPal, Apple/Google Pay dominate cross-merchant recognition), while the **integration/platform layer** remains fragmented with many open-source and SaaS options competing on processor flexibility, customization, and vertical focus.
 
-**Made for ecommerce developers, platform engineers, and merchants evaluating accelerated checkout and wallet integration infrastructure.**  
+---
 
-Let's be honest about the gap between open-source checkout platforms and proprietary wallet networks.
+## 🏪 SaaS/Hosted Platforms
+
+| Product | Pricing (Specific) | Free Tier / Trial Limits | Company Size (Valuation/Revenue) | Best For |
+|---------|-------------------|-------------------------|----------------------------------|----------|
+| **[Apple Pay](https://www.apple.com/apple-pay/)** 🍎 | No extra fees — standard processor rates apply (e.g., Stripe 2.9% + 30¢) | Free to implement; no monthly fees; processor fees per transaction | Apple Inc. — **~$3T valuation**, $383B revenue (FY24) | Merchants wanting biometric-authenticated checkout on Apple devices |
+| **[Google Pay](https://developers.google.com/pay/api)** 🤖 | No extra fees — standard processor rates apply | Free to implement; no monthly fees; processor fees per transaction | Alphabet — **~$2T valuation**, $307B revenue (FY24) | Android/Chrome shoppers wanting saved payment & address auto-fill |
+| **[Shop Pay](https://shopify.com/shop-pay)** 🛍️ | Included in Shopify plans: Basic $39/mo, Shopify $105/mo, Advanced $399/mo + 2.9% + 30¢ online | 3-day free trial; then paid plan required; no standalone free tier | Shopify — **~$60B+ valuation**, $7B+ revenue (FY24) | Shopify merchants & platforms wanting cross-merchant wallet recognition |
+| **[Stripe Link](https://stripe.com/payments/link)** 🔗 | No additional fees — included in Stripe pricing (2.9% + 30¢ per successful charge) | No monthly fees; pay-per-transaction only; no free transaction allowance | Stripe — **~$50B+ valuation**, $14B+ revenue (2024) | Stripe merchants wanting accelerated checkout without separate wallet integration |
+| **[PayPal One Touch](https://www.paypal.com/)** 💙 | 2.9% + 30¢ (US domestic); 3.49% + 49¢ (international); no monthly fee | No monthly fees; pay-per-transaction; no free transaction tier | PayPal — **~$70B+ valuation**, $30B+ revenue (FY24) | PayPal-heavy customer bases wanting persistent login across merchants |
+| **[Amazon Pay Checkout v2](https://pay.amazon.com/)** 📦 | 2.9% + 30¢ (US domestic); 3.9% + 30¢ (cross-border); no monthly fee | No monthly fees; pay-per-transaction; no free transaction tier | Amazon — **~$1.8T+ valuation**, $574B+ revenue (FY24) | Merchants with Amazon-heavy customer bases wanting wallet-based checkout |
+| **[Checkout.com Flow Remember Me](https://www.checkout.com/)** 🌐 | Custom enterprise pricing; typical ~2.9% + 30¢ standard; volume discounts available | No free tier; custom enterprise contracts only; proof-of-concept trials case-by-case | Checkout.com — **~$40B valuation** (2022), $1B+ revenue | Merchants on Checkout.com wanting cross-merchant saved card recognition |
+| **[Bolt](https://bolt.com/)** ⚡ | Custom pricing; typically 2.5–3.5% + 30¢ per transaction; enterprise contracts | No free tier; enterprise sales only; demo/trial on request | Bolt — **~$11B valuation** (2021), $100M+ revenue | Merchants with negotiated processing rates wanting one-click without switching processors |
+| **[Klarna Express Checkout](https://docs.klarna.com/)** 💳 | Merchant fees 3.29% + 30¢ to 5.99% + 30¢ depending on region/volume; no monthly fee | No free tier for merchants; custom pricing per merchant agreement | Klarna — **~$6.7B valuation** (2024), $2B+ revenue | WooCommerce merchants wanting BNPL express checkout from product/cart pages |
+
+> **Sorting**: Table sorted by **Company Size (Valuation/Revenue) — Descending** 📈
+
+---
+
+## 🔓 Open-Source GitHub Projects
+
+| Project | ⭐ Stars | Description |
+|---------|--------|-------------|
+| **[Ghost](https://github.com/tryghost/ghost)** | [![GitHub stars](https://img.shields.io/github/stars/tryghost/ghost?style=social&color=white)](https://github.com/tryghost/ghost/stargazers) | Modern headless Node.js publishing platform with built-in memberships, subscriptions, and Stripe/Apple Pay/Google Pay checkout. **56,051★** |
+| **[Medusa](https://github.com/medusajs/medusa)** | [![GitHub stars](https://img.shields.io/github/stars/medusajs/medusa?style=social&color=white)](https://github.com/medusajs/medusa/stargazers) | Open-source headless commerce platform with Express Checkout via `@gorgo/medusa-payment-stripe` (Apple Pay, Google Pay, Link). **37,749★** |
+| **[Saleor](https://github.com/saleor/saleor)** | [![GitHub stars](https://img.shields.io/github/stars/saleor/saleor?style=social&color=white)](https://github.com/saleor/saleor/stargazers) | Headless GraphQL commerce platform (Python/Django) with Stripe, Apple Pay, Google Pay support via plugins. **23,672★** |
+| **[Spree Commerce 5](https://github.com/spree/spree)** | [![GitHub stars](https://img.shields.io/github/stars/spree/spree?style=social&color=white)](https://github.com/spree/spree/stargazers) | Fully open-source Rails eCommerce platform with **native Quick Checkout** — Apple Pay, Google Pay, Link via official Stripe Elements. **15,900★** |
+| **[Vercel Commerce](https://github.com/vercel/commerce)** | [![GitHub stars](https://img.shields.io/github/stars/vercel/commerce?style=social&color=white)](https://github.com/vercel/commerce/stargazers) | **Archived/Reference** — Next.js commerce starter with Shopify, BigCommerce, Saleor, Medusa adapters. **14,301★** |
+| **[WooCommerce](https://github.com/woocommerce/woocommerce)** | [![GitHub stars](https://img.shields.io/github/stars/woocommerce/woocommerce?style=social&color=white)](https://github.com/woocommerce/woocommerce/stargazers) | WordPress eCommerce plugin (PHP) — powers 28%+ of online stores; extensive gateway ecosystem including Stripe, PayPal, Apple Pay, Google Pay. **10,640★** |
+| **[PrestaShop](https://github.com/PrestaShop/PrestaShop)** | [![GitHub stars](https://img.shields.io/github/stars/PrestaShop/PrestaShop?style=social&color=white)](https://github.com/PrestaShop/PrestaShop/stargazers) | Open-source PHP eCommerce platform (300k+ stores); native modules for Stripe, PayPal, Apple Pay, Google Pay, Amazon Pay. **9,282★** |
+| **[Sylius](https://github.com/Sylius/Sylius)** | [![GitHub stars](https://img.shields.io/github/stars/Sylius/Sylius?style=social&color=white)](https://github.com/Sylius/Sylius/stargazers) | Headless PHP/Symfony eCommerce platform with Stripe, PayPal, Apple Pay/Google Pay via plugins. **8,583★** |
+| **[Django Oscar](https://github.com/django-oscar/django-oscar)** | [![GitHub stars](https://img.shields.io/github/stars/django-oscar/django-oscar?style=social&color=white)](https://github.com/django-oscar/django-oscar/stargazers) | Domain-driven Django eCommerce framework; flexible checkout with Stripe, PayPal, Apple Pay/Google Pay integrations. **6,638★** |
+| **[Kirki eCommerce](https://github.com/aristath/kirki)** | [![GitHub stars](https://img.shields.io/github/stars/aristath/kirki?style=social&color=white)](https://github.com/aristath/kirki/stargazers) | Free WordPress eCommerce plugin with **no transaction fees** — PayPal, Stripe, Mollie, Square, Razorpay, Klarna, Paddle gateways free. **1,270★** |
+
+> **Sorting**: By **GitHub Stars — Descending** ⭐ (badges link to each repo's stargazers page)
+
+### 💡 Frameworks for Building Custom Systems
+
+| Use Case | Recommended Project |
+|----------|-------------------|
+| Open-source eCommerce platform with **native wallet express checkout** (Apple Pay, Google Pay, Link) + full checkout flow control | **Spree Commerce 5** |
+| Headless commerce with **wallet buttons via maintained plugin** (Apple Pay, Google Pay, Link) | **Medusa + @gorgo/medusa-payment-stripe** |
+| Modern headless GraphQL commerce with **strong TypeScript/DX** | **Saleor** |
+| WordPress stores wanting **free gateways, no per-transaction fees** | **Kirki eCommerce** |
+| Django/Python teams needing **domain-driven checkout flexibility** | **Django Oscar** |
+| Symfony/PHP teams wanting **headless, API-first commerce** | **Sylius** |
+
+> **⚠️ Critical Gap**: No open-source project provides a **cross-merchant wallet network**. Stripe Link's 300M+ consumers, Bolt's 100M+ shoppers, and Shop Pay's cross-site recognition are **proprietary identity graphs**. Open-source gives you the **integration layer** to accept these wallets — not the network itself.
+
+---
+
+## 🤝 How to Contribute
+
+1. **Fork** the repo
+2. **Add/edit entries** in `README.md` (follow existing table format)
+3. **Include**: name, link, 1–2 sentence description, pricing, free tier, company size, category (SaaS/OSS)
+4. **Submit PR** with a short explanation
+
+⭐ **Star the repo** if you find it useful!
+
+---
+
+## 📜 Disclaimer
+
+- This is a **community-curated** list — not exhaustive and not an endorsement.
+- **Wallet networks vs. checkout platforms are distinct**: Stripe Link, Shop Pay, Bolt, and Checkout.com Flow Remember Me are **proprietary wallet networks** — they recognize shoppers across merchants and store credentials. Spree, Medusa, Saleor, Ghost, WooCommerce, PrestaShop, Sylius, Django Oscar, and Kirki are **open-source checkout platforms** — they integrate with these wallets but do **not** provide cross-merchant recognition. You cannot self-host a wallet network.
+- **Processor lock-in varies significantly**:
+  - **Shop Pay** requires Shopify Payments eligibility — payment volume moves to Shopify's rails
+  - **Stripe Link** processes through Stripe
+  - **Bolt** is **payment-agnostic** — recognizes shoppers and hands payment to your existing processor, preserving negotiated rates and routing
+  - Evaluate processor flexibility against wallet network reach
+- **Express checkout is not always one-click**: Klarna's **two-step flow** returns shipping details and sends the customer to WooCommerce checkout — it is not a single-click purchase. **One-step** skips checkout entirely but requires webhook configuration and Cart/Mini Cart blocks.
+- **Apple Pay and Google Pay require HTTPS for local testing**: Stripe verifies the payment method domain from the internet — testing Apple Pay/Google Pay locally needs a public HTTPS URL (Cloudflare Tunnel or similar).
+- **Vercel Next.js Commerce is archived**: Do not start new builds from it — Vercel Shop (Shopify storefront on Next.js) is the maintained successor. Read the archived repo for App Router commerce patterns, then start from a maintained template.
+
+---
+
+## 💖 Support
+
+If this curated list helped you evaluate accelerated checkout options, please consider:
+
+- ⭐ **Starring** this repository
+- 🍴 **Forking** and contributing improvements
+- 📢 **Sharing** with your team or network
+- ☕ **Buying a coffee** via [GitHub Sponsors](https://github.com/sponsors/ishandutta2007)
+
+> **Thank you!** Your support keeps this list updated and useful for ecommerce developers, platform engineers, and merchants worldwide. 🙏
+
+---
+
+## 📈 Star History
+
+[![Star History Chart](https://star-history.dera.page/svg?repos=ishandutta2007/Awesome-One-Click-Accelerated-Checkout&type=date&legend=top-left)](https://star-history.dera.page/#ishandutta2007/Awesome-One-Click-Accelerated-Checkout&type=date&legend=top-left)
+
+[![Star History Chart](https://www.star-history.com/svg?repos=ishandutta2007/Awesome-One-Click-Accelerated-Checkout&type=date&legend=top-left)](https://www.star-history.com/#ishandutta2007/Awesome-One-Click-Accelerated-Checkout&type=date&legend=top-left)
+
+---
+
+**Made for ecommerce developers, platform engineers, and merchants evaluating accelerated checkout and wallet integration infrastructure.** 🚀
+
+*Let's be honest about the gap between open-source checkout platforms and proprietary wallet networks.*
